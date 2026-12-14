@@ -1,101 +1,38 @@
-<!doctype html>
-<html lang="en-AU">
+<!DOCTYPE html>
+<html lang="en">
+
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Alex Reddel’s research, Lean 4 formal proofs and mathematics notes, including differential transcendence of the American put option price.">
-    <meta name="theme-color" content="#f7f6f0">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Alex Reddel">
-    <meta property="og:description" content="Research, Lean 4 formal proofs and mathematics notes.">
-    <meta property="og:url" content="https://alexreddel.github.io/">
-    <title>Alex Reddel | Research &amp; Mathematics Notes</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Reddel</title>
     <link rel="canonical" href="https://alexreddel.github.io/">
-    <link rel="preload" href="/assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/site-v1.css">
+    <link rel="stylesheet" href="/style.css?layout=original">
 </head>
+
 <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-        <div class="frame header-inner">
-            <a class="wordmark" href="/" aria-current="page">Alex Reddel</a>
-            <nav aria-label="Main">
-                <a href="#research">Research</a>
-                <a href="#notes">Notes</a>
-                <a href="#contact">Contact</a>
-            </nav>
-        </div>
-    </header>
 
-    <main id="main" class="frame">
-        <section class="home-intro" aria-labelledby="home-title">
-            <h1 id="home-title">Alex Reddel</h1>
-            <p>I studied Advanced Mathematics (Pure) and Economics at UNSW.</p>
-        </section>
+<main>
+<h1>Alex Reddel</h1>
 
-        <section class="home-section" id="research" aria-labelledby="research-title">
-            <h2 class="section-heading" id="research-title">Research</h2>
-            <article class="featured-project">
-                <div class="featured-copy">
-                    <p class="eyebrow">Mathematical finance · Lean 4</p>
-                    <h3><a href="/american-put-option-price/">Does the American put have a closed-form price?</a></h3>
-                    <p>In Black–Scholes without dividends, the exercise boundary and the price at a fixed stock price in the continuation region are differentially transcendental in time to maturity.</p>
-                    <p class="byline">Joint work with Anthony Sukkar and Zachariah Shublaq.</p>
-                    <div class="actions">
-                        <a class="button" href="/american-put-option-price/">Read the result <span aria-hidden="true">→</span></a>
-                        <a class="arrow-link" href="https://github.com/alexreddel/american-put-transcendence">Lean proof <span aria-hidden="true">↗</span></a>
-                    </div>
-                </div>
-                <div class="featured-visual">
-                    <img src="/assets/american-put-exercise-boundary.png" width="1280" height="800" alt="Schematic of a falling exercise boundary. Exercise is optimal below the curve and waiting is optimal above it.">
-                </div>
-            </article>
+<p>
+    Studied Adv. Mathematics (Pure) and Economics at UNSW.
+</p>
 
-            <article class="project-row">
-                <div>
-                    <p class="eyebrow">Algebraic geometry · Lean 4</p>
-                    <h3><a href="https://github.com/alexreddel/maximal-linear-combinations">Maximal spaces of absolutely irreducible forms over finite fields</a></h3>
-                </div>
-                <div>
-                    <p>Over any finite field, the largest dimension of a vector space of degree-<var>d</var> forms in three variables whose nonzero members are all absolutely irreducible is <var>d</var> + 1 for <var>d</var> ≥ 2. The cubic case gives <a href="https://arxiv.org/pdf/2407.18104v2#page=2">Asgarli and Ghioca’s Conjecture 4</a>. I used Codex and Claude Code to develop the proof.</p>
-                    <div class="actions">
-                        <a class="arrow-link" href="/proof-notes-maximal-irreducible-combinations.pdf">Project notes (PDF) <span aria-hidden="true">↗</span></a>
-                        <a class="arrow-link" href="https://github.com/alexreddel/maximal-linear-combinations">Lean proof <span aria-hidden="true">↗</span></a>
-                    </div>
-                </div>
-            </article>
-        </section>
+<h2 id="research">Lean projects</h2>
 
-        <div class="home-columns">
-            <section class="home-section" id="notes" aria-labelledby="notes-title">
-                <h2 class="section-heading" id="notes-title">Notes</h2>
-                <ul class="note-list">
-                    <li><a href="/bez.pdf"><span>A brief look at motivating sheaf cohomology via an application to Bézout’s theorem</span><span class="file-label">PDF <span aria-hidden="true">↗</span></span></a></li>
-                    <li><a href="/etale-cohomology-notes.pdf"><span>Handwritten seminar notes from a talk motivating étale cohomology</span><span class="file-label">PDF <span aria-hidden="true">↗</span></span></a></li>
-                    <li><a href="/brief-note-on-weil-bound.pdf"><span>A note on the Weil bound for plane curves</span><span class="file-label">PDF <span aria-hidden="true">↗</span></span></a></li>
-                </ul>
-            </section>
+<ul>
+    <li><a href="/american-put-option-price/">Differential transcendence of the American put option price and optimal exercise boundary</a></li>
+    <li><a href="/maximal-irreducible-forms/">Maximal spaces of absolutely irreducible forms over finite fields</a></li>
+</ul>
 
-            <section class="home-section" aria-labelledby="problems-title">
-                <h2 class="section-heading" id="problems-title">Open problems</h2>
-                <div class="problem">
-                    <h3>Semisimplicity over ℚ</h3>
-                    <p>The conjecture says that the geometric Galois representations generated by the ℓ-adic cohomology of a smooth projective variety over ℚ are semisimple. By Brauer–Nesbitt, two such representations with the same Frobenius traces almost everywhere would be isomorphic. The elliptic curve case was known before it was used in the proof of Fermat’s Last Theorem. Serre, Mazur and others have discussed the conjecture.</p>
-                </div>
-                <div class="problem">
-                    <h3>A <var>t</var>-structure on motives</h3>
-                    <p>A motivic <var>t</var>-structure on Voevodsky’s triangulated category of motives would imply Grothendieck’s standard conjectures in characteristic zero. See Beilinson’s <a href="https://arxiv.org/abs/1006.1116">Remarks on Grothendieck’s standard conjectures</a>.</p>
-                </div>
-            </section>
-        </div>
-    </main>
+<nav aria-label="Other pages">
+    <ul>
+        <li><a href="/notes/" id="notes">Notes</a></li>
+        <li><a href="/open-problems/">Some interesting open problems</a></li>
+        <li><a href="/contact/" id="contact">Contact</a></li>
+    </ul>
+</nav>
+</main>
 
-    <footer class="site-footer" id="contact">
-        <div class="frame footer-inner">
-            <h2>Contact</h2>
-            <p>Email <span>a.reddel [at] unsw.edu.au</span></p>
-            <a class="arrow-link" href="https://github.com/alexreddel">GitHub <span aria-hidden="true">↗</span></a>
-        </div>
-    </footer>
 </body>
 </html>
