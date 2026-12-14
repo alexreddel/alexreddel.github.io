@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A Lean 4 proof that the American put option price in the continuation region and its exercise boundary have no elementary closed form in time to maturity under dividend-free Black–Scholes.">
+    <meta name="theme-color" content="#f7f6f0">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="American Put Option Price: Non-Existence of a Closed-Form Solution">
+    <meta property="og:description" content="Differential transcendence of the American put price and optimal exercise boundary in Black–Scholes without dividends. Formalised in Lean 4.">
+    <meta property="og:url" content="https://alexreddel.github.io/american-put-option-price/">
+    <meta property="og:image" content="https://alexreddel.github.io/assets/american-put-exercise-boundary.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="800">
+    <meta property="og:image:alt" content="Schematic of the falling optimal exercise boundary for an American put.">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>American Put Option Price: Non-Existence of a Closed-Form Solution</title>
+    <link rel="canonical" href="https://alexreddel.github.io/american-put-option-price/">
+    <link rel="preload" href="/assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/style.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "American Put Option Price: Non-Existence of a Closed-Form Solution",
+        "url": "https://alexreddel.github.io/american-put-option-price/",
+        "inLanguage": "en",
+        "description": "An explanation of the Lean 4 proof of differential transcendence of the American put option price and optimal exercise boundary under the Black–Scholes model without dividends.",
+        "image": "https://alexreddel.github.io/assets/american-put-exercise-boundary.png",
+        "about": {
+            "@type": "ResearchProject",
+            "name": "Differential transcendence of the American put option price and optimal exercise boundary",
+            "member": [
+                {"@type": "Person", "name": "Alex Reddel", "url": "https://alexreddel.github.io/"},
+                {"@type": "Person", "name": "Anthony Sukkar"},
+                {"@type": "Person", "name": "Zachariah Shublaq"}
+            ],
+            "subjectOf": {
+                "@type": "SoftwareSourceCode",
+                "name": "American put transcendence in Lean 4",
+                "codeRepository": "https://github.com/alexreddel/american-put-transcendence",
+                "programmingLanguage": "Lean 4"
+            }
+        }
+    }
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="frame header-inner">
+            <a class="wordmark" href="/">Alex Reddel</a>
+            <nav aria-label="Main">
+                <a href="/#research">Research</a>
+                <a href="/#notes">Notes</a>
+                <a href="/#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="frame">
+        <article>
+            <header class="article-header">
+                <a class="back-link" href="/#research"><span aria-hidden="true">←</span> Research</a>
+                <p class="eyebrow">Mathematical finance · Lean 4</p>
+                <h1>No elementary closed form for the American put option price</h1>
+                <p class="article-lead">In the Black–Scholes model without dividends, the optimal exercise boundary and the American put price at a fixed stock price in the continuation region are differentially transcendental in time to maturity. This rules out elementary closed forms and formulas built in the style of the European Black–Scholes formula.</p>
+                <p class="article-authors">Alex Reddel, Anthony Sukkar and Zachariah Shublaq</p>
+                <div class="actions">
+                    <a class="button" href="https://github.com/alexreddel/american-put-transcendence">View the Lean 4 repository <span aria-hidden="true">↗</span></a>
+                    <a class="arrow-link" href="#proof">Read the proof overview <span aria-hidden="true">↓</span></a>
+                </div>
+            </header>
+
+            <div class="article-grid">
+                <section class="article-section article-context" id="closed-form">
+                    <h2>Why early exercise matters</h2>
+                    <p>A put option gives its holder the right to sell an asset at a fixed strike price. A European put can be exercised at expiry. An American put can also be exercised earlier, so the holder has to decide whether to exercise now or wait.</p>
+                    <p>The optimal exercise boundary <var>b</var>(<var>t</var>) is the stock price threshold at time <var>t</var> to maturity. Below the boundary, exercising gives the strike minus the stock price, <var>K</var> − <var>S</var>. Above it, waiting is optimal. That is the continuation region.</p>
+                </section>
+
+                <aside class="article-aside" aria-label="Diagram and contents">
+                    <figure class="boundary-figure">
+                        <img src="/assets/american-put-exercise-boundary.png" width="1280" height="800" alt="Stock price versus time to maturity. The boundary falls from the strike towards the perpetual boundary, separating exercise below from continuation above.">
+                        <figcaption>Schematic of the optimal exercise boundary.</figcaption>
+                    </figure>
+                    <nav class="article-nav" aria-label="On this page">
+                        <h2>On this page</h2>
+                        <a href="#closed-form">Why early exercise matters</a>
+                        <a href="#theorems">What the theorems prove</a>
+                        <a href="#proof">How the proof works</a>
+                        <a href="#sources">Proof and references</a>
+                    </nav>
+                </aside>
+
+                <div class="article-details">
+                    <section class="article-section" id="theorems">
+                        <h2>What the theorems prove</h2>
+                        <p>Assume Black–Scholes with no dividends, positive strike <var>K</var>, positive interest rate <var>r</var> and positive volatility <var>σ</var>. Let <var>t</var> denote time to maturity and let <var>b</var><sub>∞</sub> = 2<var>rK</var>/(<var>σ</var><sup>2</sup> + 2<var>r</var>) be the perpetual exercise boundary.</p>
+                        <dl class="theorem-list">
+                            <div>
+                                <dt>American put price</dt>
+                                <dd>Fix a stock price <var>S</var> above <var>b</var><sub>∞</sub>. The function <var>t</var> ↦ <var>V</var>(<var>S</var>, <var>t</var>) is differentially transcendental on every nonempty open interval of positive maturities where <var>S</var> &gt; <var>b</var>(<var>t</var>). For example, when <var>S</var> = <var>K</var>, every positive maturity is in the continuation region.</dd>
+                            </div>
+                            <div>
+                                <dt>Optimal exercise boundary</dt>
+                                <dd>The function <var>t</var> ↦ <var>b</var>(<var>t</var>) is differentially transcendental on every nonempty open interval of positive maturities.</dd>
+                            </div>
+                        </dl>
+                        <h3>What does differential transcendence mean?</h3>
+                        <p>A differentially algebraic function satisfies a polynomial relation among the input, the function and finitely many of its derivatives. Here, for either function on the intervals above, there is no nonzero polynomial <var>P</var> with complex coefficients for which</p>
+                        <p class="formula"><var>P</var>(<var>t</var>, <var>f</var>(<var>t</var>), <var>f</var>′(<var>t</var>), …, <var>f</var><sup>(<var>n</var>)</sup>(<var>t</var>)) = 0.</p>
+                        <p>Elementary functions and the standard normal cumulative distribution function are differentially algebraic, and the class is closed under arithmetic and composition where defined. The American put price in the continuation region therefore has no finite formula built in this way. In the exercise region the price is <var>K</var> − <var>S</var>. The early-exercise premium integral and numerical methods remain available for pricing.</p>
+                    </section>
+
+                    <section class="article-section" id="proof">
+                        <h2>How the proof works</h2>
+                        <p>The proof starts by extending a hypothetical polynomial differential identity by real analyticity. A Laplace transform relates the large-maturity behaviour to expansions near branch points. After Borel transformation, the hypothetical identity becomes a convolution relation. Analytic continuation across the branch cuts then forces a single finitely generated field over ℚ to contain infinitely many independent square roots. Its algebraic part is a finite extension of ℚ, giving a contradiction.</p>
+                        <p>The Lean development assumes the exercise boundary’s standard properties, including value matching via the early-exercise premium formula. Classical optimal-stopping results identify this boundary and price with the Black–Scholes American put. AI tools assisted with the research and formalisation.</p>
+                    </section>
+
+                    <section class="article-section" id="sources">
+                        <h2>Proof and references</h2>
+                        <ul class="source-list">
+                            <li><a href="https://github.com/alexreddel/american-put-transcendence#proof-sketch">Written proof sketch and build instructions</a></li>
+                            <li><a href="https://github.com/alexreddel/american-put-transcendence/blob/2345dd4b753021f0b37dc90a245bbc21b6e8c6fa/AmericanPut/MainTheorem.lean#L31">American put price theorem in Lean</a></li>
+                            <li><a href="https://github.com/alexreddel/american-put-transcendence/blob/2345dd4b753021f0b37dc90a245bbc21b6e8c6fa/AmericanPut/MainTheorem.lean#L20">Optimal exercise boundary theorem in Lean</a></li>
+                            <li><a href="https://eprints.maths.manchester.ac.uk/408/">Goran Peskir, On the American Option Problem</a></li>
+                            <li><a href="https://github.com/robertmartin8/AmericanPutConvexity/blob/5dabcb0a3c4988d05079d1fe40fc4634218ac69e/docs/hypertranscendence.md">Robert Martin, Hypertranscendence of the American put exercise boundary</a></li>
+                        </ul>
+                    </section>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="frame footer-inner">
+            <h2><a href="/">Alex Reddel</a></h2>
+            <a class="arrow-link" href="/#contact">Contact</a>
+            <a class="arrow-link" href="https://github.com/alexreddel">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+    </footer>
+</body>
+</html>
