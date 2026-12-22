@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Least sums in convex order and sharp lower bounds for basket options</title>
+    <link rel="stylesheet" href="/style.css?v=2">
+</head>
+
+<body>
+
+<nav aria-label="Site"><p><a href="/">Alex Reddel</a> · <a href="/lean-projects/">Lean projects</a></p></nav>
+
+<h1><a href="https://github.com/alexreddel/basket-option-lower-bound">Least sums in convex order and sharp lower bounds for basket options</a>.</h1>
+
+<p>
+    Given the marginal distributions of a bunch of stocks, what's the cheapest possible European call on their sum?
+    A Lean proof that for lognormal marginals (and more generally when the marginal quantiles composed with the normal CDF are convex),
+    the sharp lower bound is given by a finite dimensional optimisation problem.
+    A neat thing is that the same joint distribution minimises the price for every strike, i.e. the sum is least in convex order.
+    There is also an algorithm for computing the bound to fixed accuracy in O(<var>n</var><sup>2</sup>) arithmetic operations for <var>n</var> stocks
+    (assuming nonnegative holdings with uniformly bounded means and unit cost marginal evaluations).
+</p>
+
+<p>
+    I used ChatGPT and Codex extensively for this project.
+    <a href="https://github.com/alexreddel/basket-option-lower-bound/blob/main/paper/basket-option-lower-bound.pdf">Manuscript written by ChatGPT.</a>
+    <a href="https://github.com/alexreddel/basket-option-lower-bound/blob/main/LeanProof/MainTheorems.lean">Main theorems in Lean.</a>
+</p>
+
+</body>
+</html>
