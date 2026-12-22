@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Least sums in convex order and sharp lower bounds for basket options</title>
+    <title>Sharp lower bounds for basket option prices</title>
     <link rel="stylesheet" href="/style.css?v=2">
 </head>
 
@@ -12,21 +12,36 @@
 
 <nav aria-label="Site"><p><a href="/">Alex Reddel</a> · <a href="/lean-projects/">Lean projects</a></p></nav>
 
-<h1><a href="https://github.com/alexreddel/basket-option-lower-bound">Least sums in convex order and sharp lower bounds for basket options</a>.</h1>
+<h1><a href="https://github.com/alexreddel/basket-option-lower-bound">Sharp lower bounds for basket option prices</a>.</h1>
 
 <p>
-    Given the marginal distributions of a bunch of stocks, what's the cheapest possible European call on their sum?
-    A Lean proof that for lognormal marginals (and more generally when the marginal quantiles composed with the normal CDF are convex),
-    the sharp lower bound is given by a finite dimensional optimisation problem.
-    A neat thing is that the same joint distribution minimises the price for every strike, i.e. the sum is least in convex order.
-    There is also an algorithm for computing the bound to fixed accuracy in O(<var>n</var><sup>2</sup>) arithmetic operations for <var>n</var> stocks
-    (assuming nonnegative holdings with uniformly bounded means and unit cost marginal evaluations).
+    Given the risk-neutral marginal distributions of <var>n</var> stocks at expiry, what's the cheapest possible European call on their weighted sum (with nonnegative weights and deterministic discounting)?
+    The dependence is unrestricted, ie. we minimise the price over all joint distributions with the given marginals.
+    The following results have been formalised in Lean.
 </p>
 
+<ol>
+    <li>
+        For lognormal marginals, the sharp lower bound is given by a maximisation over an <var>n</var>-dimensional simplex.
+        More generally this holds for integrable marginals with quantile functions <var>Q</var><sub>i</sub> such that
+        <var>Q</var><sub>i</sub> ∘ Φ is convex for each <var>i</var>, where Φ is the standard normal CDF.
+    </li>
+    <li>
+        For marginals satisfying this condition, with nonnegative holdings whose means are uniformly bounded,
+        an algorithm computes the sharp lower bound to fixed absolute accuracy in worst case O(<var>n</var><sup>2</sup>) arithmetic operations
+        (counting marginal oracle evaluations at unit cost).
+    </li>
+    <li>
+        For arbitrary integrable marginals, the sharp lower bound has an exact variational expression over a constrained family of nondecreasing 1-Lipschitz functions.
+        A maximiser exists for every strike.
+    </li>
+</ol>
+
 <p>
-    I used ChatGPT and Codex extensively for this project.
-    <a href="https://github.com/alexreddel/basket-option-lower-bound/blob/main/paper/basket-option-lower-bound.pdf">Manuscript written by ChatGPT.</a>
+    I used chatgpt and codex extensively for this project.
+    <a href="https://github.com/alexreddel/basket-option-lower-bound/blob/main/paper/basket-option-lower-bound.pdf">Manuscript written by chatgpt.</a>
     <a href="https://github.com/alexreddel/basket-option-lower-bound/blob/main/LeanProof/MainTheorems.lean">Main theorems in Lean.</a>
+    <a href="https://github.com/alexreddel/basket-option-lower-bound/tree/main/numerics">Numerical implementation.</a>
 </p>
 
 </body>
